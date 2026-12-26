@@ -43,6 +43,19 @@ dialog{border:6px solid #fff;border-radius:14px;padding:0;background:#fff;max-wi
 .gifts button span{display:block;font-size:2.4rem}
 #gift{padding:16px;width:min(400px,92vw)}#gift img{max-height:52vh}#gift p{font:500 1.45rem/1.4 "Caveat",cursive;color:#6b1f3a}
 @media (prefers-reduced-motion:reduce){#letter p{animation:none}}
+.orn{width:19%;border-color:#f3d28a}.orn::before{content:none}
+.orn::after{content:"";position:absolute;left:50%;top:-11px;width:12px;height:9px;margin-left:-6px;background:#d9b25f;border-radius:3px}
+.grid button{color:#6b1f3a;box-shadow:0 4px 10px #6b1f3a33;padding-bottom:10px}
+.grid small{display:block;font:500 1.25rem "Caveat",cursive;margin-top:6px}
+#bigcap{font:500 1.5rem "Caveat",cursive;color:#6b1f3a;margin:6px}
+.gifts button{background:none;border:0;box-shadow:none}
+.gifts .gbox{display:block;position:relative;width:96px;height:82px;margin:18px auto 10px;border-radius:6px;background:linear-gradient(90deg,transparent 41px,#d9668f 41px 55px,transparent 55px),#fdf1e7;box-shadow:0 6px 12px #6b1f3a44;transition:transform .5s}
+.gbox::before,.gbox::after{content:"";position:absolute;top:-15px;width:30px;height:18px;border:6px solid #d9668f;border-radius:50% 50% 40% 40%}
+.gbox::before{left:15px;transform:rotate(20deg)}.gbox::after{right:15px;transform:rotate(-20deg)}
+.gbox.untied{transform:translateY(-6px) rotate(-4deg)}.gbox.untied::before,.gbox.untied::after{opacity:.25}
+.paper,#gift{background-color:#8f2f57;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .8 0 0 0 0 .87 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 30% 10%,#c95784,transparent 65%),radial-gradient(ellipse at 80% 90%,#641a3b,transparent 65%);color:#fff3ee;box-shadow:inset 0 0 50px #3d0822aa,0 6px 16px #6b1f3a55}
+.paper{border:1px solid #f3c6d3}#gift h2,#gift p{color:#fff3ee}
+.gbox::before,.gbox::after{top:-20px;width:22px;height:12px;border-radius:50%}.gbox::before{left:19px;transform:rotate(28deg)}.gbox::after{right:19px;transform:rotate(-28deg)}
 </style>
 <button id="sound" hidden>🔊</button>
 <main>
@@ -60,14 +73,15 @@ dialog{border:6px solid #fff;border-radius:14px;padding:0;background:#fff;max-wi
 </section>
 <section class="leaf" id="p2" hidden>
 <h2>Our memory tree</h2><p>Tap an ornament</p>
-<div class="tree" id="tree"><img src="art/tree.jpg" alt="Snowy tree with pink baubles and lights"></div>
+<div class="tree" id="tree"><img src="art/gifts.jpg" alt="Tree with a gold star, pink baubles and presents"></div>
 <p><button id="more" hidden>Hang more photos</button></p>
-<h2>All our photos</h2><div class="grid" id="grid"></div>
+<h2>Us</h2><div class="grid" id="grid"></div>
+<h2>Just you</h2><div class="grid" id="solo"></div>
 </section>
 <section class="leaf" id="p3" hidden>
-<h2>Presents for your heart</h2>
-<img src="art/gifts.jpg" alt="Tree with pink presents" style="width:100%;border-radius:16px">
-<div class="gifts" id="gifts"></div><p id="note">Each box holds a piece of us. Open them one at a time.</p>
+<h2>Keepsakes for your heart</h2>
+<img src="art/tree.jpg" alt="Snowy tree with pink baubles" style="width:100%;max-height:300px;object-fit:cover;object-position:50% 30%;border-radius:16px">
+<div class="gifts" id="gifts"></div><p id="note">Each box holds a piece of us. Untie them one at a time.</p>
 </section>
 <section class="leaf" id="p4" hidden>
 <h2>Make a wish, Sasha</h2>
@@ -77,7 +91,7 @@ dialog{border:6px solid #fff;border-radius:14px;padding:0;background:#fff;max-wi
 <nav id="nav" hidden><button id="back">Back</button><span id="num"></span><button id="next">Next</button></nav>
 </main>
 <dialog id="gift" aria-labelledby="gt"><h2 id="gt"></h2><img id="gimg" alt="A memory of us"><p id="gmsg"></p><button type="button" id="gclose">Keep it in my heart</button></dialog>
-<dialog id="box"><img id="big" alt="Our memory"><div><button id="prev">‹</button><button id="close">Close</button><button id="nxt">›</button></div></dialog>
+<dialog id="box"><img id="big" alt="Our memory"><p id="bigcap"></p><div><button id="prev">‹</button><button id="close">Close</button><button id="nxt">›</button></div></dialog>
 <script>
 const $=id=>document.getElementById(id);
 const el=(t,p)=>Object.assign(document.createElement(t),p);
@@ -112,20 +126,24 @@ function words(t){const [letter,notes=""]=t.replace(/\r/g,"").split(/^---\s*$/m)
 letter.trim().split(/\n\n+/).forEach((x,i)=>{const e=el("p",{textContent:x});e.style.animationDelay=i*1.1+"s";$("letter").append(e)});
 $("gifts").textContent="";
 notes.trim().split("\n").filter(Boolean).forEach(line=>{const [title,pic,msg=""]=line.split("|").map(s=>s.trim());
-const b=el("button",{type:"button"}),icon=el("span",{textContent:"🎁"});b.append(icon,title);
-b.onclick=()=>{icon.textContent="💝";$("gt").textContent=title;$("gimg").src="memories/"+pic+".jpg";$("gmsg").textContent=msg;$("gift").showModal();rain(14)};$("gifts").append(b)})}
+const b=el("button",{type:"button"}),icon=el("span",{className:"gbox"});b.append(icon,title);
+b.onclick=()=>{icon.classList.add("untied");$("gt").textContent=title;$("gimg").src="memories/"+pic+".jpg";$("gmsg").textContent=msg;$("gift").showModal();rain(14)};$("gifts").append(b)})}
 $("gclose").onclick=()=>$("gift").close();
-fetch("letter.txt",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(words).catch(()=>words("My Sasha,\n\nLook at that old photo again. It is creased and faded, and it is still one of my favourite things in the world, because it has us in it.\n\nWe had no idea then. No idea about the growing up, the changing, the days that would feel too heavy, or how many times one silly face from you or me could make it lighter.\n\nYou have known so many versions of me. The little one, the awkward one, the loud one, the one who pretended to be fine. You stayed through all of them.\n\nI do not say it enough. Sometimes I hide it behind teasing, or I am busy, or I assume you already know. So today I am saying it with nowhere to hide: I love you. I am so proud of you. My life would have a you-shaped hole in it that nothing could fill.\n\nIf you ever wonder whether you matter, come back to this page. You matter to me more than I know how to write.\n\nWherever life takes us, however far, however grown up we get, there will always be a place beside me that is yours. You will never have to ask for it.\n\nHappy birthday, my sister. My first friend or my forever one, you are home to me.\n\nAlways,\nKristy\n---\nWhere we come from | 01-family | Before we knew who we would become, we belonged to each other. Some things in life change. I hope this never does.\nThe little star | 02-little-star | That pose! That confidence! Never let the world talk that little girl into shrinking. She still deserves to shine.\nPartners in nonsense | 05-silly | Nobody else understands our kind of silly. When I laugh like that with you, I forget everything that was worrying me.\nThe quiet moments | 03-hearts | You, leaning close, nothing special happening. Those are the days I would give anything to keep.\nMy promise | 07-crowns | On your good days I will cheer the loudest. On your bad days you will not face them alone. That is my present, and it does not run out.\n"));
+fetch("letter.txt",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(words).catch(()=>words("My mini me,\n\nI miss you so much.\n\nI still think about the dances we used to do together. I still think about the nights we sang together, as if nothing else in the world needed our attention.\n\nI even miss you refusing to laugh at my jokes, just to annoy me. My toughest audience. I would tell you a hundred more right now, just to watch you fight that smile.\n\nWe could do anything and everything together. I did not know then how much I would hold on to those ordinary days.\n\nYou are not beside me at the moment, but you are with me. In every song I want to sing with you, and every silly thing I wish you were here to roll your eyes at.\n\nI am sending you all my love. I will see you again soon, and when I do, I am going to hug you.\n\nYes, I know you hate hugs. You have been warned.\n\nHappy birthday, my mini me.\n\nAlways your big sister,\nKristy\n---\nOur dances | 06-amani | No stage and no audience, just us and our moves. I would give a lot for one more dance with you right now.\nOur singing nights | 08-bucket-hat | Those nights we sang together still play in my head. Save me a song for when I see you.\nMy toughest audience | 04-hoodies | You, refusing to laugh, on purpose. It was very rude and I miss it terribly.\nMy mini me | 07-crowns | Anything and everything, we could do it together. Watching you is like watching a little piece of me, only braver.\nOne hug, coming soon | 09-giggles | I know. You hate hugs. This one is not optional.\n"));
 /* photos: everything in the photos folder on GitHub */
 let pics=["memories/01-family.jpg", "memories/02-little-star.jpg", "memories/03-hearts.jpg", "memories/04-hoodies.jpg", "memories/05-silly.jpg", "memories/06-amani.jpg", "memories/07-crowns.jpg", "memories/08-bucket-hat.jpg", "memories/09-giggles.jpg", "memories/10-blurry.jpg", "memories/11-yellow-dress.jpg", "memories/12-eyes.jpg", "memories/13-sunshine.jpg", "memories/14-stripes.jpg", "memories/15-portrait.jpg"],batch=0,cur=0;
-const spots=[[57,24],[41,66],[74,55],[49,44],[65,79],[26,80],[68,37],[30,61],[51,62],[82,81],[44,86],[40,49],[60,48],[34,92]];
-function view(i){cur=(i+pics.length)%pics.length;$("big").src=pics[cur];if(!$("box").open)$("box").showModal()}
+const spots=[[72,17],[63,27],[83,29],[54,39],[76,41],[44,51],[66,52],[88,51],[36,62],[58,64],[80,63]];
+function view(i){cur=(i+pics.length)%pics.length;$("big").src=pics[cur];$("bigcap").textContent=cap(pics[cur]);if(!$("box").open)$("box").showModal()}
 function photo(i,cls){const b=el("button",{type:"button",className:cls});b.setAttribute("aria-label","Photo "+(i+1));b.append(el("img",{src:pics[i],alt:"",loading:"lazy"}));b.onclick=()=>view(i);return b}
+const caps={"01-family":"where it all began","02-little-star":"my little star","03-hearts":"you, leaning in","04-hoodies":"our usual faces","05-silly":"certified silly","06-amani":"me and my mini me","07-crowns":"crowned, obviously","08-bucket-hat":"squished together","09-giggles":"can't sit still","10-blurry":"blurry, still perfect","11-yellow-dress":"look at you","12-eyes":"those eyes","13-sunshine":"golden girl","14-stripes":"sun all over you","15-portrait":"that face"};
+const cap=s=>caps[s.split("/").pop().replace(/\.\w+$/,"")]||"";
+const solo=s=>/(02-|11-|12-|13-|14-|15-)/.test(s);
 function hang(){$("tree").querySelectorAll(".orn").forEach(o=>o.remove());
-spots.slice(0,Math.min(spots.length,pics.length)).forEach(([x,y],k)=>{const i=(batch*spots.length+k)%pics.length,o=photo(i,"orn");o.style.left=x+"%";o.style.top=y+"%";o.style.animationDelay=-k*.4+"s";$("tree").append(o)});
-$("more").hidden=pics.length<=spots.length}
-function fill(){hang();$("grid").textContent="";pics.forEach((_,i)=>$("grid").append(photo(i,"")))}
-$("more").onclick=()=>{batch=(batch+1)%Math.ceil(pics.length/spots.length);hang()};
+const us=pics.map((s,i)=>i).filter(i=>!solo(pics[i]));
+spots.slice(0,Math.min(spots.length,us.length)).forEach(([x,y],k)=>{const i=us[(batch*spots.length+k)%us.length],o=photo(i,"orn");o.style.left=x+"%";o.style.top=y+"%";o.style.animationDelay=-k*.4+"s";$("tree").append(o)});
+$("more").hidden=us.length<=spots.length}
+function fill(){hang();$("grid").textContent="";$("solo").textContent="";pics.forEach((s,i)=>{const b=photo(i,"");b.append(el("small",{textContent:cap(s)}));$(solo(s)?"solo":"grid").append(b)})}
+$("more").onclick=()=>{batch++;hang()};
 $("prev").onclick=()=>view(cur-1);$("nxt").onclick=()=>view(cur+1);$("close").onclick=()=>$("box").close();
 fill();
 const owner=location.hostname.split(".")[0],repo=location.pathname.split("/")[1];
