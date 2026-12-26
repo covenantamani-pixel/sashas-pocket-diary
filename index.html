@@ -3,14 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sasha's Pocket Diary</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parisienne&family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@600;700&display=swap">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#f7d9e0 radial-gradient(#fff6 2px,transparent 3px) 0 0/26px 26px;color:#6b1f3a;font:500 18px/1.55 "EB Garamond",Georgia,serif;text-align:center}
+body{margin:0;background:#f7d9e0 radial-gradient(#fff6 2px,transparent 3px) 0 0/26px 26px;color:#6b1f3a;font:500 18px/1.55 "Cormorant Garamond",Georgia,serif;text-align:center}
 main{max-width:480px;margin:auto;padding:20px 16px 90px}
-h1,h2{font-family:"Pinyon Script",cursive;font-weight:400;margin:8px 0;line-height:1.15;color:#9c2f57}
+h1,h2{font-family:"Parisienne",cursive;font-weight:400;margin:8px 0;line-height:1.15;color:#9c2f57}
 h1{font-size:3.4rem}h2{font-size:2.6rem}
-button{font:700 17px "EB Garamond",Georgia,serif;background:#b8436c;color:#fff;border:2px solid #fff;border-radius:99px;padding:10px 20px;cursor:pointer;box-shadow:0 3px 8px #6b1f3a55}
+button{font:700 17px "Cormorant Garamond",Georgia,serif;background:#b8436c;color:#fff;border:2px solid #fff;border-radius:99px;padding:10px 20px;cursor:pointer;box-shadow:0 3px 8px #6b1f3a55}
 button:disabled{opacity:.55;cursor:default}
 .leaf{animation:in .7s}@keyframes in{from{opacity:0;transform:perspective(900px) rotateY(-35deg)}}
 img{max-width:100%;display:block}
@@ -19,7 +19,7 @@ img{max-width:100%;display:block}
 #clock{display:flex;gap:8px;margin:14px 0}#clock div{flex:1;background:#fff;border-radius:14px;padding:8px 0;font-size:14px}#clock b{display:block;font-size:1.8rem}
 .card{position:relative}.card>img{width:100%;border-radius:14px}
 .card .kids{position:absolute;left:19%;width:62%;top:23%;transform:rotate(-2deg);border:6px solid #fff;box-shadow:0 4px 10px #0004;animation:rise 1.6s .3s backwards}
-.card span{position:absolute;left:18%;right:18%;top:49%;font:1.9rem "Pinyon Script",cursive}
+.card span{position:absolute;left:18%;right:18%;top:49%;font:1.9rem "Parisienne",cursive}
 @keyframes rise{from{transform:translateY(40%);opacity:0}}
 .paper{background:#fffaf6;border-radius:16px;padding:22px;margin-top:14px;white-space:pre-line;box-shadow:0 4px 12px #6b1f3a33;font-size:1.15rem}
 .tree{position:relative;border-radius:16px;overflow:hidden}.tree>img{width:100%}
@@ -37,6 +37,12 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:3;background:#f7d9e0;display:
 dialog{border:6px solid #fff;border-radius:14px;padding:0;background:#fff;max-width:92vw;text-align:center}dialog img{max-height:72vh;max-width:100%;margin:auto}dialog::backdrop{background:#3a0f20d0}dialog div{display:flex;justify-content:space-between;gap:10px;padding:8px}
 .bit{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards;z-index:4}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.bit{display:none}.orn,.leaf,.card .kids{animation:none}}
+#letter{font:500 1.45rem/1.5 "Caveat",cursive;white-space:normal;text-align:left}
+#letter p{margin:0 0 14px;white-space:pre-line;animation:ink 1.8s backwards}@keyframes ink{from{opacity:0;transform:translateY(10px)}}
+.gifts button{font:700 1.05rem "Cormorant Garamond",Georgia,serif;color:#6b1f3a;width:140px;padding:14px 8px}
+.gifts button span{display:block;font-size:2.4rem}
+#gift{padding:16px;width:min(400px,92vw)}#gift img{max-height:52vh}#gift p{font:500 1.45rem/1.4 "Caveat",cursive;color:#6b1f3a}
+@media (prefers-reduced-motion:reduce){#letter p{animation:none}}
 </style>
 <button id="sound" hidden>🔊</button>
 <main>
@@ -61,7 +67,7 @@ dialog{border:6px solid #fff;border-radius:14px;padding:0;background:#fff;max-wi
 <section class="leaf" id="p3" hidden>
 <h2>Presents for your heart</h2>
 <img src="art/gifts.jpg" alt="Tree with pink presents" style="width:100%;border-radius:16px">
-<div class="gifts" id="gifts"></div><p id="note" aria-live="polite">Open a present</p>
+<div class="gifts" id="gifts"></div><p id="note">Each box holds a piece of us. Open them one at a time.</p>
 </section>
 <section class="leaf" id="p4" hidden>
 <h2>Make a wish, Sasha</h2>
@@ -70,6 +76,7 @@ dialog{border:6px solid #fff;border-radius:14px;padding:0;background:#fff;max-wi
 </section>
 <nav id="nav" hidden><button id="back">Back</button><span id="num"></span><button id="next">Next</button></nav>
 </main>
+<dialog id="gift" aria-labelledby="gt"><h2 id="gt"></h2><img id="gimg" alt="A memory of us"><p id="gmsg"></p><button type="button" id="gclose">Keep it in my heart</button></dialog>
 <dialog id="box"><img id="big" alt="Our memory"><div><button id="prev">‹</button><button id="close">Close</button><button id="nxt">›</button></div></dialog>
 <script>
 const $=id=>document.getElementById(id);
@@ -101,11 +108,16 @@ function show(n){at=Math.max(0,Math.min(4,n));for(let i=0;i<5;i++)$("p"+i).hidde
 $("open").onclick=()=>{music();rain(40);show(1)};
 $("back").onclick=()=>show(at-1);$("next").onclick=()=>{show(at+1);rain(12)};
 /* letter and present notes come from letter.txt */
-function words(t){const [letter,notes=""]=t.split(/^---\s*$/m);$("letter").textContent=letter.trim();$("gifts").textContent="";
-notes.trim().split("\n").filter(Boolean).forEach((n,i)=>{const b=el("button",{type:"button",textContent:"🎁"});b.setAttribute("aria-label","Present "+(i+1));b.onclick=()=>{b.textContent="💝";$("note").textContent=n;rain(10)};$("gifts").append(b)})}
-fetch("letter.txt",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(words).catch(()=>words("My dearest Sasha,\n\nHappy birthday! Before you look at anything else, look at us up there. So small, and no idea how much we were going to share.\n\nYou have been there through the silly phases, the questionable photos and the days that were not so easy. My life is warmer because you are in it.\n\nI hope this year is gentle with you and generous too. I hope you laugh until your stomach hurts, and that you never doubt how loved you are.\n\nI will always be in your corner.\n\nAll my love,\nKristy\n---\nYou make ordinary days feel like a story worth telling.\nYou are my favourite person to be silly with.\nI am proud of you, even when I forget to say it.\nWhatever this year brings, you have me.\n"));
+function words(t){const [letter,notes=""]=t.replace(/\r/g,"").split(/^---\s*$/m);$("letter").textContent="";
+letter.trim().split(/\n\n+/).forEach((x,i)=>{const e=el("p",{textContent:x});e.style.animationDelay=i*1.1+"s";$("letter").append(e)});
+$("gifts").textContent="";
+notes.trim().split("\n").filter(Boolean).forEach(line=>{const [title,pic,msg=""]=line.split("|").map(s=>s.trim());
+const b=el("button",{type:"button"}),icon=el("span",{textContent:"🎁"});b.append(icon,title);
+b.onclick=()=>{icon.textContent="💝";$("gt").textContent=title;$("gimg").src="memories/"+pic+".jpg";$("gmsg").textContent=msg;$("gift").showModal();rain(14)};$("gifts").append(b)})}
+$("gclose").onclick=()=>$("gift").close();
+fetch("letter.txt",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(words).catch(()=>words("My Sasha,\n\nLook at that old photo again. It is creased and faded, and it is still one of my favourite things in the world, because it has us in it.\n\nWe had no idea then. No idea about the growing up, the changing, the days that would feel too heavy, or how many times one silly face from you or me could make it lighter.\n\nYou have known so many versions of me. The little one, the awkward one, the loud one, the one who pretended to be fine. You stayed through all of them.\n\nI do not say it enough. Sometimes I hide it behind teasing, or I am busy, or I assume you already know. So today I am saying it with nowhere to hide: I love you. I am so proud of you. My life would have a you-shaped hole in it that nothing could fill.\n\nIf you ever wonder whether you matter, come back to this page. You matter to me more than I know how to write.\n\nWherever life takes us, however far, however grown up we get, there will always be a place beside me that is yours. You will never have to ask for it.\n\nHappy birthday, my sister. My first friend or my forever one, you are home to me.\n\nAlways,\nKristy\n---\nWhere we come from | 01-family | Before we knew who we would become, we belonged to each other. Some things in life change. I hope this never does.\nThe little star | 02-little-star | That pose! That confidence! Never let the world talk that little girl into shrinking. She still deserves to shine.\nPartners in nonsense | 05-silly | Nobody else understands our kind of silly. When I laugh like that with you, I forget everything that was worrying me.\nThe quiet moments | 03-hearts | You, leaning close, nothing special happening. Those are the days I would give anything to keep.\nMy promise | 07-crowns | On your good days I will cheer the loudest. On your bad days you will not face them alone. That is my present, and it does not run out.\n"));
 /* photos: everything in the photos folder on GitHub */
-let pics=["photos/01.jpg","photos/02.jpg","photos/03.jpg","photos/04.jpg","photos/05.jpg"],batch=0,cur=0;
+let pics=["memories/01-family.jpg", "memories/02-little-star.jpg", "memories/03-hearts.jpg", "memories/04-hoodies.jpg", "memories/05-silly.jpg", "memories/06-amani.jpg", "memories/07-crowns.jpg", "memories/08-bucket-hat.jpg", "memories/09-giggles.jpg", "memories/10-blurry.jpg", "memories/11-yellow-dress.jpg", "memories/12-eyes.jpg", "memories/13-sunshine.jpg", "memories/14-stripes.jpg", "memories/15-portrait.jpg"],batch=0,cur=0;
 const spots=[[57,24],[41,66],[74,55],[49,44],[65,79],[26,80],[68,37],[30,61],[51,62],[82,81],[44,86],[40,49],[60,48],[34,92]];
 function view(i){cur=(i+pics.length)%pics.length;$("big").src=pics[cur];if(!$("box").open)$("box").showModal()}
 function photo(i,cls){const b=el("button",{type:"button",className:cls});b.setAttribute("aria-label","Photo "+(i+1));b.append(el("img",{src:pics[i],alt:"",loading:"lazy"}));b.onclick=()=>view(i);return b}
@@ -117,7 +129,7 @@ $("more").onclick=()=>{batch=(batch+1)%Math.ceil(pics.length/spots.length);hang(
 $("prev").onclick=()=>view(cur-1);$("nxt").onclick=()=>view(cur+1);$("close").onclick=()=>$("box").close();
 fill();
 const owner=location.hostname.split(".")[0],repo=location.pathname.split("/")[1];
-if(location.hostname.endsWith(".github.io")&&repo)fetch(`https://api.github.com/repos/${owner}/${repo}/contents/photos`).then(r=>r.ok?r.json():Promise.reject()).then(f=>{const l=f.filter(x=>/\.(jpe?g|png|gif|webp)$/i.test(x.name)).map(x=>"photos/"+encodeURIComponent(x.name));if(l.length){pics=l;batch=0;fill()}}).catch(()=>{});
+if(location.hostname.endsWith(".github.io")&&repo)fetch(`https://api.github.com/repos/${owner}/${repo}/contents/memories`).then(r=>r.ok?r.json():Promise.reject()).then(f=>{const l=f.filter(x=>/\.(jpe?g|png|gif|webp)$/i.test(x.name)).map(x=>"memories/"+encodeURIComponent(x.name));if(l.length){pics=l;batch=0;fill()}}).catch(()=>{});
 $("blow").onclick=()=>{$("flame").textContent="💨";$("wish").hidden=false;$("blow").disabled=true;rain(50);
 if(ac){const t=ac.currentTime;[[392,0],[392,.35],[440,.55],[392,1.05],[523,1.55],[494,2.05]].forEach(([f,d])=>bell(f*2,t+d,1,.2))}};
 </script>
