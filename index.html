@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sasha's Pocket Diary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f7d9e0 radial-gradient(#fff6 2px,transparent 3px) 0 0/26px 26px;color:#6b1f3a;font:500 18px/1.55 "EB Garamond",Georgia,serif;text-align:center}
+main{max-width:480px;margin:auto;padding:20px 16px 90px}
+h1,h2{font-family:"Pinyon Script",cursive;font-weight:400;margin:8px 0;line-height:1.15;color:#9c2f57}
+h1{font-size:3.4rem}h2{font-size:2.6rem}
+button{font:700 17px "EB Garamond",Georgia,serif;background:#b8436c;color:#fff;border:2px solid #fff;border-radius:99px;padding:10px 20px;cursor:pointer;box-shadow:0 3px 8px #6b1f3a55}
+button:disabled{opacity:.55;cursor:default}
+.leaf{animation:in .7s}@keyframes in{from{opacity:0;transform:perspective(900px) rotateY(-35deg)}}
+img{max-width:100%;display:block}
+.env{display:block;position:relative;width:100%;padding:0;border:0;background:none;border-radius:14px;overflow:hidden}
+.env img{width:100%}button.env:disabled{opacity:1}
+#clock{display:flex;gap:8px;margin:14px 0}#clock div{flex:1;background:#fff;border-radius:14px;padding:8px 0;font-size:14px}#clock b{display:block;font-size:1.8rem}
+.card{position:relative}.card>img{width:100%;border-radius:14px}
+.card .kids{position:absolute;left:19%;width:62%;top:23%;transform:rotate(-2deg);border:6px solid #fff;box-shadow:0 4px 10px #0004;animation:rise 1.6s .3s backwards}
+.card span{position:absolute;left:18%;right:18%;top:49%;font:1.9rem "Pinyon Script",cursive}
+@keyframes rise{from{transform:translateY(40%);opacity:0}}
+.paper{background:#fffaf6;border-radius:16px;padding:22px;margin-top:14px;white-space:pre-line;box-shadow:0 4px 12px #6b1f3a33;font-size:1.15rem}
+.tree{position:relative;border-radius:16px;overflow:hidden}.tree>img{width:100%}
+.orn{position:absolute;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border-radius:50%;border:3px solid #ffd1e0;background:#fff;box-shadow:0 0 14px 4px #ffe9a8aa;transform-origin:top;animation:sway 3s ease-in-out infinite alternate}
+.orn img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:50%}
+.orn::before{content:"🎀";position:absolute;left:0;right:0;top:-15px;font-size:15px}
+@keyframes sway{from{translate:-2px 0;rotate:-4deg}to{translate:2px 0;rotate:4deg}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid button{background:#fff;border-radius:6px;padding:8px 8px 26px;border:0}.grid img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.gifts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}.gifts button{font-size:2.6rem;border-radius:18px;background:#fff}
+#note{min-height:3.2em;font-size:1.3rem;font-style:italic}
+.flame{font-size:2rem;height:1.6em}.cake{font-size:6rem;line-height:1}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:3;background:#f7d9e0;display:flex;justify-content:space-between;align-items:center;max-width:480px;margin:auto;padding:10px 16px}
+#sound{position:fixed;top:10px;right:10px;z-index:5;padding:6px 12px}
+dialog{border:6px solid #fff;border-radius:14px;padding:0;background:#fff;max-width:92vw;text-align:center}dialog img{max-height:72vh;max-width:100%;margin:auto}dialog::backdrop{background:#3a0f20d0}dialog div{display:flex;justify-content:space-between;gap:10px;padding:8px}
+.bit{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards;z-index:4}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bit{display:none}.orn,.leaf,.card .kids{animation:none}}
+</style>
+<button id="sound" hidden>🔊</button>
+<main>
+<section class="leaf" id="p0">
+<h1>Sasha's Pocket Diary</h1>
+<p id="hint">Sealed until 29 December</p>
+<div id="clock"><div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div><div><b id="m">0</b>mins</div><div><b id="s">0</b>secs</div></div>
+<button class="env" id="open" disabled aria-label="Open the diary"><img src="art/envelope.jpg" alt="Pink rose envelope with a bow seal"></button>
+</section>
+<section class="leaf" id="p1" hidden>
+<div class="card"><img src="art/card.jpg" alt="Pink envelope with a butterfly seal"><img class="kids" src="art/kids.jpg" alt="Us as children"><span>us, little</span></div>
+<div class="paper" id="letter"></div>
+<h2>Your song</h2>
+<iframe title="Your song by Chris Brown" src="https://embed.music.apple.com/de/album/you-like-that/1466876988?i=1466877628&amp;l=en-GB" height="175" style="width:100%;border:0;border-radius:12px" allow="autoplay *; encrypted-media *"></iframe>
+</section>
+<section class="leaf" id="p2" hidden>
+<h2>Our memory tree</h2><p>Tap an ornament</p>
+<div class="tree" id="tree"><img src="art/tree.jpg" alt="Snowy tree with pink baubles and lights"></div>
+<p><button id="more" hidden>Hang more photos</button></p>
+<h2>All our photos</h2><div class="grid" id="grid"></div>
+</section>
+<section class="leaf" id="p3" hidden>
+<h2>Presents for your heart</h2>
+<img src="art/gifts.jpg" alt="Tree with pink presents" style="width:100%;border-radius:16px">
+<div class="gifts" id="gifts"></div><p id="note" aria-live="polite">Open a present</p>
+</section>
+<section class="leaf" id="p4" hidden>
+<h2>Make a wish, Sasha</h2>
+<div class="flame" id="flame">🔥</div><div class="cake">🎂</div>
+<p><button id="blow">Blow out the candle</button></p><h2 id="wish" hidden>Happy birthday! I love you.</h2>
+</section>
+<nav id="nav" hidden><button id="back">Back</button><span id="num"></span><button id="next">Next</button></nav>
+</main>
+<dialog id="box"><img id="big" alt="Our memory"><div><button id="prev">‹</button><button id="close">Close</button><button id="nxt">›</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,p)=>Object.assign(document.createElement(t),p);
+/* countdown: opens 29 December 2026 */
+const OPENS=new Date(2026,11,29);
+function tick(){
+const left=location.hash==="#kristy"?0:Math.max(0,Math.floor((OPENS-new Date())/1000));
+$("d").textContent=Math.floor(left/86400);$("h").textContent=Math.floor(left/3600)%24;$("m").textContent=Math.floor(left/60)%60;$("s").textContent=left%60;
+$("open").disabled=left>0;$("clock").hidden=left===0;
+$("hint").textContent=left===0?"It's your day! Tap the seal":left<86400?"Tomorrow is almost here":"Sealed until 29 December";
+}
+tick();setInterval(tick,1000);addEventListener("hashchange",tick);
+function rain(n){for(let i=0;i<n;i++){const s=el("span",{className:"bit",textContent:["🌸","✨","🎀","🤍"][i%4]});s.style.left=Math.random()*94+"vw";s.style.animationDuration=3+Math.random()*3+"s";s.setAttribute("aria-hidden","true");document.body.append(s);setTimeout(()=>s.remove(),6000)}}
+/* music box: original melody, loops until muted */
+let ac,master,muted=false;
+function bell(f,at,len,v){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g).connect(master);o.start(at);o.stop(at+len)}
+function loop(){const t=ac.currentTime+.1;
+[659,880,1047,988,880,784,698,880,1175,1047,988,880,831,988,880].forEach((f,i)=>{bell(f,t+i*.5,1.5,.12);bell(f*2,t+i*.5,.6,.03)});
+[220,262,294,220,247,220].forEach((f,i)=>bell(f,t+i*1.4,2,.07));
+setTimeout(loop,9000)}
+function music(){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);loop();$("sound").hidden=false}catch(e){}}
+$("sound").onclick=()=>{muted=!muted;master.gain.value=muted?0:1;$("sound").textContent=muted?"🔇":"🔊"};
+/* tapping the song player mutes the music box */
+addEventListener("blur",()=>setTimeout(()=>{if(master&&!muted&&document.activeElement.tagName==="IFRAME")$("sound").click()}));
+/* pages */
+let at=0;
+function show(n){at=Math.max(0,Math.min(4,n));for(let i=0;i<5;i++)$("p"+i).hidden=i!==at;$("nav").hidden=at===0;$("num").textContent=at+" / 4";$("next").disabled=at===4;$("back").disabled=at===1;scrollTo(0,0)}
+$("open").onclick=()=>{music();rain(40);show(1)};
+$("back").onclick=()=>show(at-1);$("next").onclick=()=>{show(at+1);rain(12)};
+/* letter and present notes come from letter.txt */
+function words(t){const [letter,notes=""]=t.split(/^---\s*$/m);$("letter").textContent=letter.trim();$("gifts").textContent="";
+notes.trim().split("\n").filter(Boolean).forEach((n,i)=>{const b=el("button",{type:"button",textContent:"🎁"});b.setAttribute("aria-label","Present "+(i+1));b.onclick=()=>{b.textContent="💝";$("note").textContent=n;rain(10)};$("gifts").append(b)})}
+fetch("letter.txt",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(words).catch(()=>words("My dearest Sasha,\n\nHappy birthday! Before you look at anything else, look at us up there. So small, and no idea how much we were going to share.\n\nYou have been there through the silly phases, the questionable photos and the days that were not so easy. My life is warmer because you are in it.\n\nI hope this year is gentle with you and generous too. I hope you laugh until your stomach hurts, and that you never doubt how loved you are.\n\nI will always be in your corner.\n\nAll my love,\nKristy\n---\nYou make ordinary days feel like a story worth telling.\nYou are my favourite person to be silly with.\nI am proud of you, even when I forget to say it.\nWhatever this year brings, you have me.\n"));
+/* photos: everything in the photos folder on GitHub */
+let pics=["photos/01.jpg","photos/02.jpg","photos/03.jpg","photos/04.jpg","photos/05.jpg"],batch=0,cur=0;
+const spots=[[57,24],[41,66],[74,55],[49,44],[65,79],[26,80],[68,37],[30,61],[51,62],[82,81],[44,86],[40,49],[60,48],[34,92]];
+function view(i){cur=(i+pics.length)%pics.length;$("big").src=pics[cur];if(!$("box").open)$("box").showModal()}
+function photo(i,cls){const b=el("button",{type:"button",className:cls});b.setAttribute("aria-label","Photo "+(i+1));b.append(el("img",{src:pics[i],alt:"",loading:"lazy"}));b.onclick=()=>view(i);return b}
+function hang(){$("tree").querySelectorAll(".orn").forEach(o=>o.remove());
+spots.slice(0,Math.min(spots.length,pics.length)).forEach(([x,y],k)=>{const i=(batch*spots.length+k)%pics.length,o=photo(i,"orn");o.style.left=x+"%";o.style.top=y+"%";o.style.animationDelay=-k*.4+"s";$("tree").append(o)});
+$("more").hidden=pics.length<=spots.length}
+function fill(){hang();$("grid").textContent="";pics.forEach((_,i)=>$("grid").append(photo(i,"")))}
+$("more").onclick=()=>{batch=(batch+1)%Math.ceil(pics.length/spots.length);hang()};
+$("prev").onclick=()=>view(cur-1);$("nxt").onclick=()=>view(cur+1);$("close").onclick=()=>$("box").close();
+fill();
+const owner=location.hostname.split(".")[0],repo=location.pathname.split("/")[1];
+if(location.hostname.endsWith(".github.io")&&repo)fetch(`https://api.github.com/repos/${owner}/${repo}/contents/photos`).then(r=>r.ok?r.json():Promise.reject()).then(f=>{const l=f.filter(x=>/\.(jpe?g|png|gif|webp)$/i.test(x.name)).map(x=>"photos/"+encodeURIComponent(x.name));if(l.length){pics=l;batch=0;fill()}}).catch(()=>{});
+$("blow").onclick=()=>{$("flame").textContent="💨";$("wish").hidden=false;$("blow").disabled=true;rain(50);
+if(ac){const t=ac.currentTime;[[392,0],[392,.35],[440,.55],[392,1.05],[523,1.55],[494,2.05]].forEach(([f,d])=>bell(f*2,t+d,1,.2))}};
+</script>
+</html>
