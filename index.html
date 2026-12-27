@@ -33,7 +33,6 @@ img{max-width:100%;display:block}
 #note{min-height:3.2em;font-size:1.3rem;font-style:italic}
 .flame{font-size:2rem;height:1.6em}.cake{font-size:6rem;line-height:1}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:3;background:#f7d9e0;display:flex;justify-content:space-between;align-items:center;max-width:480px;margin:auto;padding:10px 16px}
-#sound{position:fixed;top:10px;right:10px;z-index:5;padding:6px 12px}
 dialog{border:6px solid #fff;border-radius:14px;padding:0;background:#fff;max-width:92vw;text-align:center}dialog img{max-height:72vh;max-width:100%;margin:auto}dialog::backdrop{background:#3a0f20d0}dialog div{display:flex;justify-content:space-between;gap:10px;padding:8px}
 .bit{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards;z-index:4}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.bit{display:none}.orn,.leaf,.card .kids{animation:none}}
@@ -56,8 +55,14 @@ dialog{border:6px solid #fff;border-radius:14px;padding:0;background:#fff;max-wi
 .paper,#gift{background-color:#8f2f57;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .8 0 0 0 0 .87 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 30% 10%,#c95784,transparent 65%),radial-gradient(ellipse at 80% 90%,#641a3b,transparent 65%);color:#fff3ee;box-shadow:inset 0 0 50px #3d0822aa,0 6px 16px #6b1f3a55}
 .paper{border:1px solid #f3c6d3}#gift h2,#gift p{color:#fff3ee}
 .gbox::before,.gbox::after{top:-20px;width:22px;height:12px;border-radius:50%}.gbox::before{left:19px;transform:rotate(28deg)}.gbox::after{right:19px;transform:rotate(-28deg)}
+body{background:#7a1038;color:#fff3ee;text-shadow:0 1px 6px #3d0822}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#3d082244,#3d082266),url("art/velvet.jpg") center/cover}
+.paper,#gift{background-color:#7a1038;background-image:linear-gradient(#4a0a25b8,#4a0a25b8),url("art/velvet.jpg");background-size:cover;background-position:center}
+nav{background:#4a0a25e6}
+h1,h2,#note,#hint{color:#fff3ee}
+#clock div,.grid button,dialog#box{color:#6b1f3a;text-shadow:none}
+button{text-shadow:none}.gifts button{color:#fff3ee;text-shadow:0 1px 6px #3d0822}
 </style>
-<button id="sound" hidden>🔊</button>
 <main>
 <section class="leaf" id="p0">
 <h1>Sasha's Pocket Diary</h1>
@@ -105,21 +110,10 @@ $("hint").textContent=left===0?"It's your day! Tap the seal":left<86400?"Tomorro
 }
 tick();setInterval(tick,1000);addEventListener("hashchange",tick);
 function rain(n){for(let i=0;i<n;i++){const s=el("span",{className:"bit",textContent:["🌸","✨","🎀","🤍"][i%4]});s.style.left=Math.random()*94+"vw";s.style.animationDuration=3+Math.random()*3+"s";s.setAttribute("aria-hidden","true");document.body.append(s);setTimeout(()=>s.remove(),6000)}}
-/* music box: original melody, loops until muted */
-let ac,master,muted=false;
-function bell(f,at,len,v){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g).connect(master);o.start(at);o.stop(at+len)}
-function loop(){const t=ac.currentTime+.1;
-[659,880,1047,988,880,784,698,880,1175,1047,988,880,831,988,880].forEach((f,i)=>{bell(f,t+i*.5,1.5,.12);bell(f*2,t+i*.5,.6,.03)});
-[220,262,294,220,247,220].forEach((f,i)=>bell(f,t+i*1.4,2,.07));
-setTimeout(loop,9000)}
-function music(){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);loop();$("sound").hidden=false}catch(e){}}
-$("sound").onclick=()=>{muted=!muted;master.gain.value=muted?0:1;$("sound").textContent=muted?"🔇":"🔊"};
-/* tapping the song player mutes the music box */
-addEventListener("blur",()=>setTimeout(()=>{if(master&&!muted&&document.activeElement.tagName==="IFRAME")$("sound").click()}));
 /* pages */
 let at=0;
 function show(n){at=Math.max(0,Math.min(4,n));for(let i=0;i<5;i++)$("p"+i).hidden=i!==at;$("nav").hidden=at===0;$("num").textContent=at+" / 4";$("next").disabled=at===4;$("back").disabled=at===1;scrollTo(0,0)}
-$("open").onclick=()=>{music();rain(40);show(1)};
+$("open").onclick=()=>{rain(40);show(1)};
 $("back").onclick=()=>show(at-1);$("next").onclick=()=>{show(at+1);rain(12)};
 /* letter and present notes come from letter.txt */
 function words(t){const [letter,notes=""]=t.replace(/\r/g,"").split(/^---\s*$/m);$("letter").textContent="";
@@ -149,6 +143,6 @@ fill();
 const owner=location.hostname.split(".")[0],repo=location.pathname.split("/")[1];
 if(location.hostname.endsWith(".github.io")&&repo)fetch(`https://api.github.com/repos/${owner}/${repo}/contents/memories`).then(r=>r.ok?r.json():Promise.reject()).then(f=>{const l=f.filter(x=>/\.(jpe?g|png|gif|webp)$/i.test(x.name)).map(x=>"memories/"+encodeURIComponent(x.name));if(l.length){pics=l;batch=0;fill()}}).catch(()=>{});
 $("blow").onclick=()=>{$("flame").textContent="💨";$("wish").hidden=false;$("blow").disabled=true;rain(50);
-if(ac){const t=ac.currentTime;[[392,0],[392,.35],[440,.55],[392,1.05],[523,1.55],[494,2.05]].forEach(([f,d])=>bell(f*2,t+d,1,.2))}};
+};
 </script>
 </html>
